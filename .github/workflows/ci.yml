@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+# The repository is forge-primary: pull requests and their checks are on the forge, which runs this
+# same file. There only `rust` runs, for pull requests. Pushes to main, and the release image built
+# from them, stay on GitHub's copy (forge jobs have no Docker).
+
 concurrency:
   group: ci-${{ github.ref }}
   # Main's runs always finish: a release tag ships the image a main run built and tested.
@@ -15,6 +19,7 @@ concurrency:
 
 jobs:
   rust:
+    if: github.server_url == 'https://github.com' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -64,6 +69,7 @@ jobs:
     # fetches this run's artifact; it never rebuilds. Production builds carry no dev features.
     # After the tests, so re-running a failed test job rebuilds the image under the same attempt.
     needs: rust
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
