@@ -4,6 +4,10 @@ Rust Cargo workspace. `crates/superdial` is the library; `crates/superdial-testc
 headless caller used for integration tests; `crates/superdial-agent` is the agent's side of a
 call, served to the AgentPod hub over C6 and shipped as the image in `Dockerfile`.
 
+Work happens on the forge (forge.superjackfruit.com/SuperJackfruitLabs/superdial): branches, pull
+requests and their `rust` checks. The GitHub repository is a mirror of `main` and `v*` tags; pushes to
+`main`, the release image and releases run there.
+
 ## Rules
 
 - The wire formats are fixed contracts (C1, C2, C3, C5 of the superdial master plan, published
